@@ -1,0 +1,741 @@
+/* Fondo místico de Grimorio Nocturno y Terciopelo Astral (optimizado para iPhone Safari) */
+html {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    background-color: #07040a;
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(157, 52, 103, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 55%, rgba(88, 28, 135, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(201, 158, 44, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #07040a 0%, #12081e 50%, #08040d 100%);
+    color: #f5efe6;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+button, a {
+    touch-action: manipulation;
+}
+#mainHeader {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+}
+#mainFooter {
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+
+/* Animación de rotación de geometría sagrada */
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes spinReverseSlow {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+@keyframes floatMystic {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+@keyframes pulseAura {
+    0%, 100% { box-shadow: 0 0 25px rgba(223, 184, 71, 0.3), 0 0 55px rgba(207, 79, 132, 0.25); }
+    50% { box-shadow: 0 0 40px rgba(223, 184, 71, 0.6), 0 0 85px rgba(207, 79, 132, 0.45); }
+}
+@keyframes sealPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(223, 184, 71, 0.6), 0 10px 25px rgba(0, 0, 0, 0.7); }
+    50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(223, 184, 71, 0), 0 14px 30px rgba(207, 79, 132, 0.5); }
+}
+@keyframes candleFlicker {
+    0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+    25% { transform: scale(1.06, 0.96) rotate(1deg); opacity: 1; }
+    50% { transform: scale(0.95, 1.08) rotate(-2deg); opacity: 0.88; }
+    75% { transform: scale(1.04, 1.02) rotate(2deg); opacity: 0.98; }
+}
+
+.spin-sacred {
+    animation: spinSlow 42s linear infinite;
+}
+.spin-sacred-reverse {
+    animation: spinReverseSlow 55s linear infinite;
+}
+.animate-float {
+    animation: floatMystic 5s ease-in-out infinite;
+}
+.aura-glow {
+    animation: pulseAura 4s ease-in-out infinite;
+}
+.seal-pulse {
+    animation: sealPulse 2.4s infinite ease-in-out;
+}
+.flame-flicker {
+    animation: candleFlicker 2.2s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* ==========================================
+   ESTILOS DEL SOBRE 3D INTERACTIVO (MÓVIL, IPHONE SAFARI Y DESKTOP)
+   ========================================== */
+.envelope-stage {
+    perspective: 1400px;
+    padding-top: 3.5rem;
+}
+@media (min-width: 640px) {
+    .envelope-stage {
+        padding-top: 4.5rem;
+    }
+}
+.envelope-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 228px;
+    margin: 0 auto;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (min-width: 640px) {
+    .envelope-wrapper {
+        max-width: 430px;
+        height: 280px;
+    }
+}
+/* Parte trasera interior del sobre */
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #1d0d2e 0%, #0d0616 100%);
+    border-radius: 16px;
+    border: 1.5px solid rgba(223, 184, 71, 0.55);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(207, 79, 132, 0.2);
+    overflow: hidden;
+}
+/* Carta interior que sube limpiamente dentro del espacio superior sin descuadrar */
+.envelope-letter-preview {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 8%;
+    height: 86%;
+    background: linear-gradient(180deg, #241136 0%, #150922 100%);
+    border: 1px solid rgba(235, 208, 116, 0.72);
+    border-radius: 12px;
+    padding: 10px 12px;
+    z-index: 15;
+    overflow: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, box-shadow 0.9s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+.envelope-opened .envelope-letter-preview {
+    -webkit-transform: translate3d(0, -68px, 0) scale(1.02);
+    transform: translate3d(0, -68px, 0) scale(1.02);
+    z-index: 28;
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(223, 184, 71, 0.35);
+}
+@media (min-width: 640px) {
+    .envelope-letter-preview {
+        padding: 12px 14px;
+    }
+    .envelope-opened .envelope-letter-preview {
+        -webkit-transform: translate3d(0, -90px, 0) scale(1.03);
+        transform: translate3d(0, -90px, 0) scale(1.03);
+    }
+}
+.envelope-preview-quote {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* Bolsillo frontal del sobre (pliegues laterales e inferior) */
+.envelope-front-pocket {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    border-radius: 16px;
+    background:
+        linear-gradient(33deg, #1c0c2b 48%, rgba(223, 184, 71, 0.35) 49%, transparent 50%),
+        linear-gradient(-33deg, #170924 48%, rgba(223, 184, 71, 0.35) 49%, transparent 50%),
+        linear-gradient(0deg, #220e35 0%, #140820 58%, transparent 58%);
+    border: 1.5px solid rgba(223, 184, 71, 0.5);
+}
+/* Solapa triangular superior compatible con WebKit/iOS Safari */
+.envelope-top-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 62%;
+    z-index: 30;
+    transform-origin: top center;
+    -webkit-transform-origin: top center;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease 0.15s;
+    -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: linear-gradient(180deg, #2b1342 0%, #190a29 90%);
+    border-top: 2px solid #ebd074;
+    box-shadow: inset 0 -4px 12px rgba(223, 184, 71, 0.4);
+}
+.envelope-opened .envelope-top-flap {
+    -webkit-transform: rotateX(175deg);
+    transform: rotateX(175deg);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+/* Sello de Lacre Realista */
+.wax-seal-btn {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 40;
+    transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.envelope-opened .wax-seal-btn {
+    transform: translate(-50%, -50%) scale(0) rotate(90deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Paneles esotéricos con cristal oscuro y filigrana dorada */
+.grimoire-card {
+    background: linear-gradient(145deg, rgba(24, 13, 38, 0.88) 0%, rgba(12, 7, 20, 0.94) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(223, 184, 71, 0.34);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(223, 184, 71, 0.05);
+}
+
+/* Pergamino alquímico de lujo para la carta */
+.alchemical-scroll {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(235, 208, 116, 0.16), transparent 52%),
+        radial-gradient(circle at top right, rgba(207, 79, 132, 0.2), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(223, 184, 71, 0.16), transparent 55%),
+        linear-gradient(165deg, #1d0e30 0%, #10071b 48%, #1d0c28 100%);
+    border: 1.5px solid rgba(235, 208, 116, 0.58);
+    box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.88),
+        0 0 55px rgba(207, 79, 132, 0.18),
+        0 0 90px rgba(223, 184, 71, 0.1),
+        inset 0 0 36px rgba(235, 208, 116, 0.06);
+    transition: all 0.5s ease;
+}
+.letter-inner-frame {
+    border: 1px solid rgba(235, 208, 116, 0.18);
+    border-radius: 1.35rem;
+    pointer-events: none;
+}
+.letter-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(235, 208, 116, 0.65), rgba(244, 114, 182, 0.55), rgba(235, 208, 116, 0.65), transparent);
+}
+.letter-quote-card {
+    background: linear-gradient(135deg, rgba(207, 79, 132, 0.12) 0%, rgba(223, 184, 71, 0.09) 100%);
+    border: 1px solid rgba(235, 208, 116, 0.35);
+    box-shadow: inset 0 0 24px rgba(235, 208, 116, 0.06);
+}
+.photo-frame-luxury {
+    background: linear-gradient(160deg, #241138 0%, #130820 100%);
+    border: 2px solid rgba(235, 208, 116, 0.72);
+    box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(207, 79, 132, 0.22),
+        inset 0 0 18px rgba(235, 208, 116, 0.12);
+}
+.memory-keepsake-card {
+    background: linear-gradient(165deg, rgba(38, 17, 56, 0.94) 0%, rgba(16, 7, 26, 0.96) 100%);
+    border: 1.5px solid rgba(235, 208, 116, 0.58);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(207, 79, 132, 0.16),
+        inset 0 0 18px rgba(235, 208, 116, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.memory-keepsake-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(235, 208, 116, 0.26);
+}
+.storybook-modal-card {
+    background:
+        radial-gradient(circle at top center, rgba(235, 208, 116, 0.16), transparent 55%),
+        linear-gradient(170deg, rgba(27, 13, 43, 0.98) 0%, rgba(11, 5, 19, 0.98) 100%);
+    border: 2px solid rgba(251, 191, 36, 0.78);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(244, 114, 182, 0.2);
+}
+
+/* Arco gótico / esotérico para marcos de Pinterest */
+.arch-frame {
+    border-radius: 9999px 9999px 22px 22px;
+}
+
+/* Efecto 3D para las Cartas de Tarot */
+.tarot-perspective {
+    perspective: 1200px;
+}
+.tarot-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.34, 1.45, 0.64, 1);
+    transform-style: preserve-3d;
+}
+.tarot-flipped .tarot-inner {
+    transform: rotateY(180deg);
+}
+.tarot-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.tarot-back {
+    background: radial-gradient(circle at center, #25113b 0%, #0d0616 100%);
+    border: 2px solid #dfb847;
+}
+.tarot-front {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #160a24 0%, #0c0614 100%);
+    border: 2px solid #ebd074;
+}
+
+/* Texto dorado metálico (con aire para cursiva en iOS Safari) */
+.gold-gradient-text {
+    display: inline-block;
+    padding-right: 0.14em;
+    background: linear-gradient(to right, #fbf3d5, #ebd074, #f7d6e4, #ebd074, #fbf3d5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Cinta adhesiva dorada estilo Scrapbook/Pinterest */
+.washi-tape {
+    background: linear-gradient(90deg, rgba(235, 208, 116, 0.25), rgba(235, 208, 116, 0.5), rgba(235, 208, 116, 0.25));
+    border-left: 1px dashed rgba(255, 255, 255, 0.35);
+    border-right: 1px dashed rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+/* ==========================================
+   LIRIOS STARGAZER EN MOVIMIENTO (CSS + JS)
+   ========================================== */
+@keyframes lilySway {
+    0%, 100% { transform: rotate(-4deg) translateY(0px); }
+    50% { transform: rotate(4deg) translateY(-7px); }
+}
+@keyframes petalBreathe {
+    0%, 100% { transform: rotate(var(--r)) scale(1); }
+    50% { transform: rotate(calc(var(--r) + 3.5deg)) scale(1.06); }
+}
+@keyframes stamenGlow {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(235, 208, 116, 0.7)); }
+    50% { filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.95)); }
+}
+@keyframes pollenFloat {
+    0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+    100% { transform: translate(var(--px), var(--py)) scale(1.2); opacity: 0; }
+}
+
+.css-lily-garden {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1.15rem;
+    padding: 1.5rem 0 1.2rem;
+    perspective: 900px;
+    max-width: 100%;
+}
+@media (max-width: 430px) {
+    .css-lily-garden {
+        transform: scale(0.84);
+        transform-origin: center bottom;
+        margin-top: -0.75rem;
+    }
+}
+@media (min-width: 640px) {
+    .css-lily-garden {
+        gap: 2.35rem;
+        padding: 1.75rem 0 1.4rem;
+    }
+}
+/* Bruma luminosa bajo el ramo de lirios */
+.css-lily-garden::before {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 36px;
+    background: radial-gradient(ellipse at center, rgba(244, 114, 182, 0.25) 0%, rgba(235, 208, 116, 0.14) 45%, transparent 75%);
+    filter: blur(6px);
+    pointer-events: none;
+}
+.css-lily-stem-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: lilySway 4.4s ease-in-out infinite;
+    transform-origin: bottom center;
+    cursor: pointer;
+    user-select: none;
+}
+.css-lily-stem-wrap:nth-child(2) {
+    animation-duration: 5.2s;
+    animation-delay: -1.6s;
+}
+.css-lily-stem-wrap:nth-child(3) {
+    animation-duration: 4.8s;
+    animation-delay: -2.9s;
+}
+.css-lily-head {
+    position: relative;
+    width: 98px;
+    height: 98px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    filter: drop-shadow(0 8px 18px rgba(219, 39, 119, 0.35));
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.55s ease;
+}
+.css-lily-stem-wrap:hover .css-lily-head,
+.css-lily-stem-wrap.bloom-active .css-lily-head {
+    transform: scale(1.16) rotate(7deg);
+    filter: drop-shadow(0 10px 26px rgba(235, 208, 116, 0.55));
+}
+.css-lily-petal {
+    position: absolute;
+    width: 30px;
+    height: 60px;
+    top: 50%;
+    left: 50%;
+    margin-left: -15px;
+    margin-top: -54px;
+    transform-origin: 50% 52px;
+    border-radius: 52% 52% 42% 42% / 84% 84% 22% 22%;
+    background: radial-gradient(circle at 50% 88%, #d9f99d 0%, #f9a8d4 22%, #ec4899 58%, #be185d 84%, #fff1f2 99%);
+    border: 1px solid rgba(255, 241, 242, 0.85);
+    box-shadow: 0 5px 16px rgba(190, 24, 93, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.48);
+    animation: petalBreathe 3.8s ease-in-out infinite;
+    z-index: 2;
+}
+/* Capa alterna de pétalos exteriores e interiores para volumen 3D */
+.css-lily-petal:nth-child(even) {
+    width: 27px;
+    height: 57px;
+    margin-left: -13.5px;
+    margin-top: -51px;
+    transform-origin: 50% 49px;
+    background: radial-gradient(circle at 50% 88%, #bef264 0%, #f472b6 26%, #db2777 68%, #9d174d 90%, #fce7f3 99%);
+    z-index: 1;
+}
+/* Nervadura central luminosa del pétalo */
+.css-lily-petal::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    width: 1.5px;
+    transform: translateX(-50%);
+    background: linear-gradient(to top, rgba(217, 249, 157, 0.85), rgba(255, 241, 242, 0.55), transparent);
+    border-radius: 9999px;
+}
+/* Pecas botánicas del lirio Stargazer hechas en CSS */
+.css-lily-petal::after {
+    content: '';
+    position: absolute;
+    inset: 14px 6px 10px 6px;
+    background-image: radial-gradient(#831843 1.3px, transparent 1.3px);
+    background-size: 5.5px 5.5px;
+    opacity: 0.52;
+    border-radius: inherit;
+}
+.css-lily-center {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #fef08a 0%, #bef264 45%, #65a30d 90%);
+    box-shadow: 0 0 14px rgba(236, 252, 203, 0.9);
+    z-index: 10;
+    animation: stamenGlow 2.5s ease-in-out infinite;
+}
+.css-stamen {
+    position: absolute;
+    width: 2px;
+    height: 29px;
+    background: linear-gradient(to top, #a3e635, #fef08a);
+    top: 50%;
+    left: 50%;
+    margin-left: -1px;
+    margin-top: -29px;
+    transform-origin: bottom center;
+    transform: rotate(var(--sr));
+    z-index: 9;
+}
+.css-stamen::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -3.5px;
+    width: 9px;
+    height: 4.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #b45309, #f59e0b);
+    border: 1px solid #fef08a;
+    box-shadow: 0 0 6px rgba(253, 224, 71, 0.85);
+}
+.css-lily-stalk {
+    width: 5px;
+    height: 74px;
+    background: linear-gradient(90deg, #166534, #65a30d, #14532d);
+    border-radius: 9999px;
+    margin-top: -14px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+}
+.css-lily-leaf {
+    position: absolute;
+    width: 34px;
+    height: 12px;
+    background: linear-gradient(120deg, #14532d 0%, #22c55e 55%, #86efac 100%);
+    border-radius: 100% 0 100% 0;
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+    top: 22px;
+}
+.css-lily-leaf.left {
+    left: -30px;
+    transform: rotate(-28deg);
+}
+.css-lily-leaf.right {
+    right: -30px;
+    transform: scaleX(-1) rotate(-28deg);
+    top: 38px;
+}
+.lily-pollen-spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #fef08a 0%, #f472b6 70%, transparent 100%);
+    box-shadow: 0 0 8px rgba(253, 224, 71, 0.9);
+    pointer-events: none;
+    z-index: 30;
+    animation: pollenFloat 0.9s ease-out forwards;
+}
+
+/* ==========================================
+   ESTÉTICA RETRO CRT PARA EL JUEGO FNAF: INTO THE PIT
+   ========================================== */
+.crt-screen {
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    border: 3px solid #ca8a04;
+    box-shadow: 0 0 35px rgba(147, 51, 234, 0.45), inset 0 0 25px rgba(0, 0, 0, 0.9);
+    background: #05020a;
+}
+@media (min-width: 640px) {
+    .crt-screen {
+        min-height: 0;
+    }
+}
+.crt-screen.victory-video-open {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 460px;
+}
+.crt-screen.victory-video-open #fnafOverlay {
+    position: relative;
+    inset: auto;
+    min-height: 460px;
+}
+.crt-screen::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.38) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+    z-index: 20;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+}
+#fnafPitCanvas {
+    image-rendering: pixelated;
+}
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+.shake-anim {
+    animation: shakeError 0.35s ease-in-out;
+}
+
+/* Baúles 3D con tapa curva, correas y cerradura */
+.chest-trunk {
+    position: relative;
+    width: 158px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, filter 0.25s ease;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+.chest-trunk:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+.chest-trunk:active {
+    transform: scale(0.96);
+}
+.chest-lid {
+    position: relative;
+    width: 100%;
+    height: 54px;
+    border-radius: 52% 52% 8px 8px / 34px 34px 6px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid rgba(235, 208, 116, 0.72);
+    border-bottom-width: 3px;
+    box-shadow: inset 0 8px 14px rgba(255, 255, 255, 0.16), 0 4px 10px rgba(0, 0, 0, 0.65);
+}
+.chest-base {
+    position: relative;
+    width: 96%;
+    height: 56px;
+    margin-top: -2px;
+    border-radius: 4px 4px 16px 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(235, 208, 116, 0.62);
+    border-top: 0;
+    box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.6), 0 14px 26px rgba(0, 0, 0, 0.75);
+}
+.chest-emojis {
+    position: relative;
+    z-index: 12;
+    font-size: 1.45rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.75));
+}
+.chest-strap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 13px;
+    background: linear-gradient(90deg, rgba(201, 158, 44, 0.55), rgba(251, 243, 213, 0.85), rgba(163, 123, 28, 0.65));
+    z-index: 4;
+}
+.chest-strap.left {
+    left: 16px;
+}
+.chest-strap.right {
+    right: 16px;
+}
+.chest-lock {
+    position: absolute;
+    top: 43px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, #fef08a, #b45309);
+    border: 2px solid #fde68a;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+}
+
+.chest-trunk-gold .chest-lid {
+    background: linear-gradient(180deg, #92400e 0%, #78350f 65%, #451a03 100%);
+}
+.chest-trunk-gold .chest-base {
+    background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+}
+.chest-trunk-crimson .chest-lid {
+    background: linear-gradient(180deg, #9d174d 0%, #701a45 65%, #3b0724 100%);
+    border-color: rgba(244, 114, 182, 0.7);
+}
+.chest-trunk-crimson .chest-base {
+    background: linear-gradient(180deg, #6d1843 0%, #3b0724 100%);
+    border-color: rgba(244, 114, 182, 0.6);
+}
+.chest-trunk-crimson .chest-strap {
+    background: linear-gradient(90deg, rgba(219, 39, 119, 0.45), rgba(252, 231, 243, 0.8), rgba(157, 23, 77, 0.6));
+}
+
+.chest-card-black .chest-lid {
+    background: radial-gradient(circle at top center, #1c0508 0%, #050507 75%, #000000 100%);
+    border-color: rgba(185, 28, 28, 0.85);
+    box-shadow: inset 0 6px 14px rgba(220, 38, 38, 0.2), 0 6px 18px rgba(0, 0, 0, 0.95);
+}
+.chest-card-black .chest-base {
+    background: linear-gradient(180deg, #0b0305 0%, #000000 100%);
+    border-color: rgba(153, 27, 27, 0.8);
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.95), 0 16px 34px rgba(0, 0, 0, 0.95), 0 0 22px rgba(185, 28, 28, 0.28);
+}
+.chest-card-black .chest-strap {
+    background: linear-gradient(90deg, #27272a, #7f1d1d, #18181b);
+}
+.chest-card-black .chest-lock {
+    background: radial-gradient(circle at 30% 30%, #dc2626, #450a0a);
+    border-color: #f87171;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.75);
+}
+.horror-vignette {
+    background: radial-gradient(circle at center, rgba(127, 29, 29, 0.22) 0%, rgba(0, 0, 0, 0.96) 72%);
+}
+@keyframes horrorShake {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    15% { transform: translate(-6px, 4px) scale(1.04); }
+    30% { transform: translate(6px, -4px) scale(0.98); }
+    45% { transform: translate(-5px, -3px) scale(1.05); }
+    60% { transform: translate(5px, 4px) scale(1.01); }
+    75% { transform: translate(-3px, 2px) scale(1.03); }
+}
+.animate-horror-shake {
+    animation: horrorShake 0.22s infinite;
+}
+
+/* Scrollbar esotérico */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #09050e;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a37b1c, #cf4f84);
+    border-radius: 9999px;
+}

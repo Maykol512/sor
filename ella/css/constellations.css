@@ -1,0 +1,83 @@
+/* Atlas de Constelaciones — Estilos responsivos (iPhone Safari y Escritorio) */
+html {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    background-color: #050712;
+    background-image:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 82% 38%, rgba(235, 208, 116, 0.1) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #050712 0%, #090e22 50%, #050712 100%);
+    color: #eef2ff;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+button, a {
+    touch-action: manipulation;
+}
+.cosmos-header {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+}
+.cosmos-footer {
+    padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+}
+
+.celestial-card {
+    background: linear-gradient(155deg, rgba(16, 23, 48, 0.88) 0%, rgba(8, 12, 26, 0.94) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(235, 208, 116, 0.28);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(148, 163, 184, 0.04);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.celestial-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(235, 208, 116, 0.55);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), 0 0 28px rgba(56, 189, 248, 0.14);
+}
+
+.constellation-img-wrap {
+    background: radial-gradient(circle at center, #0d1328 0%, #050711 100%);
+    border: 1px solid rgba(235, 208, 116, 0.25);
+}
+
+.filter-pill {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.72);
+    color: #cbd5e1;
+    transition: all 0.25s ease;
+}
+.filter-pill.active-pill {
+    border-color: rgba(235, 208, 116, 0.75);
+    background: rgba(235, 208, 116, 0.16);
+    color: #fef08a;
+    box-shadow: 0 0 18px rgba(235, 208, 116, 0.15);
+}
+
+/* Acceso oculto camuflado como estrella guía en la esquina astronómica */
+.hidden-star-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: rgba(235, 208, 116, 0.34);
+    text-decoration: none;
+    cursor: default;
+    user-select: none;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+.hidden-star-trigger:hover,
+.hidden-star-trigger:focus-visible {
+    color: rgba(254, 240, 138, 0.75);
+    outline: none;
+}

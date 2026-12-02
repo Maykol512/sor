@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07040a">
+    <title>Acceso Privado</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <!-- Tone.js para efectos de sonido etéreos y arpa mística -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Tipografías esotéricas, caligráficas y editoriales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Estilos separados -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans text-stone-100 antialiased selection:bg-lily-500/40 selection:text-gold-100 relative min-h-screen">
+     <!-- Definiciones de Geometría Sagrada, Sigilos Ocultistas y Símbolos Alquímicos -->
+    <svg class="hidden" width="0" height="0" aria-hidden="true">
+        <defs>
+            <!-- Símbolo de Círculo Alquímico y Pentagrama/Hexagrama Floral -->
+            <symbol id="sacred-sigil" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+                <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+                <!-- Hexagrama Alquímico (Unión de dos almas: Fuego y Agua) -->
+                <polygon points="100,18 171,141 29,141" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+                <polygon points="100,182 171,59 29,59" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.7"/>
+                <!-- Octagrama Estelar -->
+                <rect x="44" y="44" width="112" height="112" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.4" transform="rotate(45 100 100)"/>
+                <!-- Puntos cardinales lunares -->
+                <circle cx="100" cy="10" r="3" fill="currentColor"/>
+                <circle cx="100" cy="190" r="3" fill="currentColor"/>
+                <circle cx="10" cy="100" r="3" fill="currentColor"/>
+                <circle cx="190" cy="100" r="3" fill="currentColor"/>
+            </symbol>
+
+            <!-- Ornamento de Esquina de Grimorio -->
+            <symbol id="corner-filigree" viewBox="0 0 60 60">
+                <path d="M2,2 L2,36 M2,2 L36,2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M8,8 L8,26 C8,15 15,8 26,8 L8,8 Z" fill="currentColor" opacity="0.4"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+                <path d="M2,20 Q20,20 20,2" stroke="currentColor" stroke-width="1" fill="none"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Lienzo de fondo: Polvo estelar dorado, sigilos lunares y pétalos de lirio -->
+    <canvas id="petalCanvas" class="fixed inset-0 pointer-events-none z-10 hidden"></canvas>
+
+    <!-- Audio principal musica/1.mp3 (carta) y musica/2.mp3 (juego) -->
+    <audio id="bgMusicPlayer" src="musica/1.mp3" preload="auto" loop></audio>
+    <audio id="gameMusicPlayer" src="musica/2.mp3" preload="auto" loop></audio>
+
+    <!-- ==========================================
+         PANTALLA 0: ACCESO POR CLAVE (SIN PISTAS)
+         ========================================== -->
+    <div id="passwordGateOverlay" class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 bg-obsidian-950 transition-all duration-700">
+        <div class="w-full max-w-sm grimoire-card rounded-3xl p-6 sm:p-8 text-center border border-gold-400/60 shadow-2xl relative overflow-hidden">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-lily-600/40 to-obsidian-900 border-2 border-gold-400 flex items-center justify-center text-3xl shadow-lg">
+                🔒
+            </div>
+            <h2 class="font-arcane text-xl sm:text-2xl font-bold text-white mb-5">
+                Ingresa la clave
+            </h2>
+
+            <form id="nicknamePasswordForm" class="space-y-3">
+                <input
+                    type="password"
+                    id="nicknameInput"
+                    autocomplete="off"
+                    placeholder="Escribe la clave..."
+                    class="w-full px-4 py-3 rounded-2xl bg-obsidian-900/95 border border-gold-400/50 text-center text-gold-100 placeholder-stone-500 text-base focus:outline-none focus:border-gold-300 shadow-inner"
+                />
+                <p id="passwordErrorMsg" class="hidden text-xs text-rose-400 font-medium">
+                    Clave incorrecta. Inténtalo de nuevo.
+                </p>
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-2xl bg-gradient-to-r from-gold-600 via-lily-600 to-gold-600 text-white font-semibold text-xs uppercase tracking-[0.2em] border border-gold-300/60 shadow-lg active:scale-95 transition-all"
+                >
+                    Ingresar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA 1: EL SOBRE LACRADO 3D PARA QUE ELLA LO ABRA EN SU CELULAR
+         ========================================== -->
+    <div id="welcomeOverlay" class="hidden fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-obsidian-950/95 backdrop-blur-xl transition-opacity duration-1000">
+        <!-- Rueda zodiacal girando suavemente detrás del sobre -->
+        <svg class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] text-gold-400/15 spin-sacred pointer-events-none">
+            <use href="#sacred-sigil"/>
+        </svg>
+
+        <div class="min-h-full w-full flex flex-col items-center justify-center px-4 py-6 sm:py-8 relative z-10">
+            <div class="w-full max-w-md mx-auto text-center">
+                <!-- Fases de la luna superiores -->
+                <div class="flex items-center justify-center gap-2 text-gold-300 text-xs tracking-widest mb-2 opacity-90">
+                    <span>🌑</span><span>🌒</span><span>🌓</span><span>🌔</span>
+                    <span class="text-base text-gold-200">🌕</span>
+                    <span>🌖</span><span>🌗</span><span>🌘</span>
+                </div>
+
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-200 text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase mb-2">
+                    ✦ Correspondencia Astral & Secreta ✦
+                </span>
+
+                <h1 class="font-arcane text-xl sm:text-3xl font-bold text-white mb-1 px-2 break-words">
+                    Una Carta Para <span class="gold-gradient-text" data-bind="herName">Mi Amor</span>
+                </h1>
+                <p class="font-serif italic text-stone-300 text-sm sm:text-base mb-2 px-2">
+                    "Sellada bajo el conjuro de los lirios y la luna llena. Toca el sello de lacre para abrir tu carta..."
+                </p>
+
+                <!-- ESCENARIO DEL SOBRE 3D REALISTA -->
+                <div class="envelope-stage my-2 px-1">
+                    <div id="interactiveEnvelope" class="envelope-wrapper cursor-pointer mx-auto">
+
+                        <!-- Fondo del sobre -->
+                        <div class="envelope-back"></div>
+
+                        <!-- LA CARTA INTERIOR (Se desliza hacia arriba cuando ella abre el sobre) -->
+                        <div class="envelope-letter-preview flex flex-col justify-between text-left">
+                            <div class="flex items-center justify-between border-b border-gold-400/30 pb-1">
+                                <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-300 font-arcane">☽ Grimorio de Amor</span>
+                                <span class="text-[9px] sm:text-[10px] text-lily-300 font-serif italic">♀ Venus & Luna</span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 sm:gap-3 my-auto py-1 min-w-0">
+                                <div class="w-14 h-[72px] sm:w-20 sm:h-24 rounded-lg overflow-hidden border border-gold-300/60 shrink-0 shadow-md">
+                                    <img
+                                        src="imagen/10.jpeg"
+                                        data-bind-src="couplePhotoUrl"
+                                        alt="Nuestra foto juntos"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                                <div class="space-y-1 min-w-0 flex-1">
+                                    <p id="envelopePreviewQuote" class="envelope-preview-quote font-serif italic text-gold-200 text-[11px] sm:text-sm leading-snug break-words"></p>
+                                    <p class="text-[9px] sm:text-[10px] text-stone-300 uppercase tracking-wider truncate">✦ Nuestra Carta & Lirios ✦</p>
+                                </div>
+                            </div>
+
+                            <div class="text-right font-script text-base sm:text-lg text-gold-300 truncate">
+                                De: <span data-bind="hisName">Tu Enamorado</span> ♥
+                            </div>
+                        </div>
+
+                        <!-- Solapa triangular superior (se abre en 3D) -->
+                        <div class="envelope-top-flap flex items-start justify-center pt-3">
+                            <span class="text-[10px] text-gold-300/60 tracking-[0.3em] uppercase font-arcane">✦ Sub Umbra Lilii ✦</span>
+                        </div>
+
+                        <!-- Bolsillo frontal del sobre con etiqueta de destinataria -->
+                        <div class="envelope-front-pocket flex flex-col justify-end p-3 sm:p-4 text-left">
+                            <div class="bg-obsidian-950/85 border border-gold-400/40 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center justify-between gap-2 shadow-inner">
+                                <div class="min-w-0 flex-1">
+                                    <span class="text-[8px] sm:text-[9px] uppercase tracking-widest text-gold-400 block">Destinataria del Hechizo:</span>
+                                    <span class="font-script text-lg sm:text-2xl text-gold-200 truncate block" data-bind="herName">Mi Amor</span>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="text-[8px] sm:text-[9px] uppercase tracking-widest text-lily-300 block">Amuleto</span>
+                                    <span class="font-serif italic text-[11px] sm:text-xs text-stone-300">Lirio Lunar ☽</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTÓN DE SELLO DE LACRE DORADO Y CARMESÍ -->
+                        <button id="openGardenBtn" type="button" class="wax-seal-btn w-[74px] h-[74px] sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#b91c4b] via-[#7f1032] to-[#4a071c] border-2 border-gold-300 flex flex-col items-center justify-center seal-pulse focus:outline-none" aria-label="Romper sello de lacre y abrir carta">
+                            <div class="w-[62px] h-[62px] sm:w-20 sm:h-20 rounded-full border border-dashed border-gold-300/80 flex flex-col items-center justify-center p-1 text-center">
+                                <span class="text-gold-200 text-base sm:text-xl leading-none">⚜️</span>
+                                <span class="text-[8px] sm:text-[9px] font-arcane font-bold text-gold-100 tracking-wider uppercase mt-0.5 leading-tight">Abrir Carta</span>
+                            </div>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Instrucción inferior táctil para móvil -->
+                <div class="mt-5 sm:mt-6">
+                    <button id="openGardenSecondaryBtn" type="button" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-gradient-to-r from-gold-600/90 via-lily-600/90 to-gold-600/90 text-white text-xs sm:text-sm font-semibold uppercase tracking-widest border border-gold-300/60 shadow-lg active:scale-95 transition-all">
+                        <span>🕯️ Toca el Sello para Abrir tu Carta</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         BARRA SUPERIOR LIMPIA: SOLO CONTROL DE MÚSICA
+         ========================================== -->
+    <header id="mainHeader" class="hidden fixed top-0 left-0 right-0 z-40 px-3 sm:px-5 py-3 pointer-events-none">
+        <div class="max-w-4xl mx-auto flex items-center justify-end">
+            <button id="soundToggleBtn" type="button" class="pointer-events-auto grimoire-card px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-gold-200 hover:border-gold-300/70 active:scale-95 transition-all" aria-label="Apagar música">
+                <span id="soundIcon">🔇</span>
+                <span id="soundText" class="text-xs font-medium">Apagar música</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL: SOLO LA CARTA ABIERTA + LIRIOS CSS/JS + JUEGO INTO THE PIT AL FINAL
+         ========================================== -->
+    <main id="mainContent" class="hidden relative z-20 pt-16 pb-20 px-3 sm:px-6 w-full max-w-3xl mx-auto space-y-8 sm:space-y-10 overflow-x-hidden">
+
+        <!-- ==========================================
+             1. LA CARTA DE AMOR ABIERTA
+             ========================================== -->
+        <section id="grimorio-carta" class="pt-2">
+            <!-- Cabecera sobre la Carta -->
+            <div class="text-center mb-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-obsidian-800/90 border border-gold-400/40 text-gold-300 text-[10px] sm:text-xs uppercase tracking-[0.2em] mb-1 shadow-md">
+                    <span>✨</span>
+                    <span data-bind="specialDate"></span>
+                    <span>❀</span>
+                </div>
+            </div>
+
+            <!-- JARDÍN DE LIRIOS EN MOVIMIENTO CREADOS CON CSS Y JAVASCRIPT -->
+            <div class="text-center mb-2">
+                <div id="interactiveCssLilyGarden" class="css-lily-garden" title="Toca los lirios para hacerlos brillar y soltar polen mágico">
+                    <!-- Lirio CSS 1 -->
+                    <div class="css-lily-stem-wrap" data-lily-index="0">
+                        <div class="css-lily-head">
+                            <div class="css-lily-petal" style="--r: 0deg;"></div>
+                            <div class="css-lily-petal" style="--r: 60deg;"></div>
+                            <div class="css-lily-petal" style="--r: 120deg;"></div>
+                            <div class="css-lily-petal" style="--r: 180deg;"></div>
+                            <div class="css-lily-petal" style="--r: 240deg;"></div>
+                            <div class="css-lily-petal" style="--r: 300deg;"></div>
+                            <div class="css-stamen" style="--sr: -40deg;"></div>
+                            <div class="css-stamen" style="--sr: -15deg;"></div>
+                            <div class="css-stamen" style="--sr: 15deg;"></div>
+                            <div class="css-stamen" style="--sr: 40deg;"></div>
+                            <div class="css-lily-center"></div>
+                        </div>
+                        <div class="css-lily-stalk">
+                            <div class="css-lily-leaf left"></div>
+                            <div class="css-lily-leaf right"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lirio CSS Central (Más alto) -->
+                    <div class="css-lily-stem-wrap scale-110 -translate-y-2" data-lily-index="1">
+                        <div class="css-lily-head">
+                            <div class="css-lily-petal" style="--r: 0deg;"></div>
+                            <div class="css-lily-petal" style="--r: 60deg;"></div>
+                            <div class="css-lily-petal" style="--r: 120deg;"></div>
+                            <div class="css-lily-petal" style="--r: 180deg;"></div>
+                            <div class="css-lily-petal" style="--r: 240deg;"></div>
+                            <div class="css-lily-petal" style="--r: 300deg;"></div>
+                            <div class="css-stamen" style="--sr: -45deg;"></div>
+                            <div class="css-stamen" style="--sr: -20deg;"></div>
+                            <div class="css-stamen" style="--sr: 0deg;"></div>
+                            <div class="css-stamen" style="--sr: 20deg;"></div>
+                            <div class="css-stamen" style="--sr: 45deg;"></div>
+                            <div class="css-lily-center"></div>
+                        </div>
+                        <div class="css-lily-stalk">
+                            <div class="css-lily-leaf left"></div>
+                            <div class="css-lily-leaf right"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lirio CSS 3 -->
+                    <div class="css-lily-stem-wrap" data-lily-index="2">
+                        <div class="css-lily-head">
+                            <div class="css-lily-petal" style="--r: 0deg;"></div>
+                            <div class="css-lily-petal" style="--r: 60deg;"></div>
+                            <div class="css-lily-petal" style="--r: 120deg;"></div>
+                            <div class="css-lily-petal" style="--r: 180deg;"></div>
+                            <div class="css-lily-petal" style="--r: 240deg;"></div>
+                            <div class="css-lily-petal" style="--r: 300deg;"></div>
+                            <div class="css-stamen" style="--sr: -35deg;"></div>
+                            <div class="css-stamen" style="--sr: 0deg;"></div>
+                            <div class="css-stamen" style="--sr: 35deg;"></div>
+                            <div class="css-lily-center"></div>
+                        </div>
+                        <div class="css-lily-stalk">
+                            <div class="css-lily-leaf left"></div>
+                            <div class="css-lily-leaf right"></div>
+                        </div>
+                    </div>
+                </div>
+                <p id="lilyTouchHint" class="text-[11px] text-gold-300/85 italic mt-1">
+                    ✨ Toca los lirios en movimiento para hacerlos florecer y soltar polen mágico ✨
+                </p>
+            </div>
+
+            <!-- EL PERGAMINO DE LA CARTA (optimizado para iPhone y escritorio) -->
+            <article id="mainLetterArticle" class="alchemical-scroll rounded-[1.75rem] sm:rounded-[2.5rem] px-5 py-7 sm:p-11 md:p-14 relative overflow-hidden">
+                <!-- Marco interior sutil -->
+                <div class="letter-inner-frame absolute inset-2.5 sm:inset-4"></div>
+
+                <!-- Esquinas ornamentales doradas -->
+                <svg class="w-6 h-6 sm:w-9 sm:h-9 text-gold-400/75 absolute top-3 left-3 sm:top-3.5 sm:left-3.5 pointer-events-none"><use href="#corner-filigree"/></svg>
+                <svg class="w-6 h-6 sm:w-9 sm:h-9 text-gold-400/75 absolute top-3 right-3 sm:top-3.5 sm:right-3.5 transform scale-x-[-1] pointer-events-none"><use href="#corner-filigree"/></svg>
+                <svg class="w-6 h-6 sm:w-9 sm:h-9 text-gold-400/75 absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 transform scale-y-[-1] pointer-events-none"><use href="#corner-filigree"/></svg>
+                <svg class="w-6 h-6 sm:w-9 sm:h-9 text-gold-400/75 absolute bottom-3 right-3 sm:bottom-3.5 sm:right-3.5 transform scale-[-1] pointer-events-none"><use href="#corner-filigree"/></svg>
+
+                <!-- Timbre Postal + Saludo de la Carta -->
+                <div class="pb-5 mb-5 flex items-start sm:items-center justify-between gap-3 sm:gap-4 pt-4 sm:pt-2 relative z-10">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-gold-300/90 block mb-1.5">
+                            ✦ Carta Secreta Para Mi Enamorada
+                        </span>
+                        <h1 class="letter-heading-text font-serif text-2xl sm:text-5xl font-bold text-white leading-tight break-words">
+                            Para <span data-bind="herName" class="gold-gradient-text italic"></span>,
+                        </h1>
+                        <p class="letter-sub-text font-serif italic text-lily-200 text-sm sm:text-lg mt-1 break-words">
+                            "A la mujer que hechizó mi corazón para siempre..."
+                        </p>
+                    </div>
+
+                    <!-- Estampilla con Lirio de Pinterest -->
+                    <div class="bg-obsidian-950/90 p-1 sm:p-1.5 rounded-xl border border-gold-400/65 shadow-xl shrink-0 transform rotate-2">
+                        <div class="w-14 h-[72px] sm:w-20 sm:h-24 rounded-lg overflow-hidden border border-gold-300/45 relative">
+                            <img
+                                src="https://i.pinimg.com/736x/a9/6c/9a/a96c9ae6a85838e3aefacfb8d53b68aa.jpg"
+                                data-bind-src="mainLilyUrl"
+                                alt="Estampilla Lirio"
+                                class="w-full h-full object-cover"
+                            />
+                            <div id="stampTagBadge" class="absolute bottom-0 inset-x-0 bg-obsidian-950/85 text-[7px] sm:text-[8px] text-center text-gold-200 py-0.5 font-arcane"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Divisor ornamental -->
+                <div class="flex items-center gap-3 mb-6 sm:mb-7 relative z-10">
+                    <div class="letter-divider flex-1"></div>
+                    <span class="text-gold-300/80 text-xs tracking-[0.3em]">☽ ❀ ☾</span>
+                    <div class="letter-divider flex-1"></div>
+                </div>
+
+                <!-- NUESTRA FOTO PRINCIPAL (imagen/10.jpeg) ENMARCADA EN EL CENTRO DE LA CARTA -->
+                <div class="relative my-6 sm:my-7 w-full max-w-[260px] sm:max-w-xs mx-auto z-10">
+                    <div class="washi-tape w-20 sm:w-24 h-4 sm:h-5 absolute -top-2 sm:-top-2.5 left-1/2 -translate-x-1/2 z-20 rotate-[-2deg] rounded-sm"></div>
+                    <div class="photo-frame-luxury p-2.5 sm:p-3 pb-3.5 sm:pb-4 arch-frame relative">
+                        <div class="aspect-[4/5] w-full overflow-hidden arch-frame border border-gold-300/45 relative bg-obsidian-950">
+                            <img
+                                id="coupleMainPhoto"
+                                src="imagen/10.jpeg"
+                                data-bind-src="couplePhotoUrl"
+                                alt="Nuestro recuerdo juntos"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="pt-3 sm:pt-3.5 pb-1 px-1.5 sm:px-2 text-center">
+                            <span id="heroPhotoBadgeDisplay" class="inline-block px-2.5 sm:px-3 py-0.5 rounded-full bg-obsidian-950/80 border border-gold-400/50 text-gold-200 text-[9px] uppercase tracking-widest mb-1.5">
+                                ♥ Tú y Yo • Nuestro Recuerdo
+                            </span>
+                            <p id="heroPhotoCaptionDisplay" class="font-serif italic text-sm sm:text-lg text-gold-100 leading-snug break-words">
+                                "Mi lugar favorito en el mundo siempre será a tu lado."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEXTO PRINCIPAL DE LA CARTA -->
+                <div class="space-y-4 sm:space-y-5 my-6 sm:my-7 relative z-10 px-0.5 sm:px-2">
+                    <p id="letterContentDisplay" class="letter-body-text font-serif text-base sm:text-2xl text-stone-100/95 whitespace-pre-line leading-[1.78] sm:leading-[1.8] break-words first-letter:text-2xl sm:first-letter:text-4xl first-letter:font-arcane first-letter:text-gold-300"></p>
+
+                    <p id="letterPart2Display" class="letter-body-text font-serif text-base sm:text-2xl text-stone-100/95 whitespace-pre-line leading-[1.78] sm:leading-[1.8] break-words"></p>
+
+                    <div class="letter-quote-card rounded-2xl p-4 sm:p-6 my-4 text-center">
+                        <span class="block text-gold-300/75 text-xs tracking-[0.25em] mb-1.5">✦ ❀ ✦</span>
+                        <p id="letterPart3Display" class="font-serif italic text-base sm:text-2xl text-gold-100 leading-relaxed break-words"></p>
+                    </div>
+                </div>
+
+                <!-- SOBRE DE POSDATA SECRETA (P.D.) INTERACTIVA -->
+                <div class="my-6 sm:my-8 bg-obsidian-950/80 rounded-2xl p-4 sm:p-6 border border-gold-400/45 text-center text-stone-100 relative z-10 shadow-lg">
+                    <button id="toggleSecretPsBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-gold-600/30 via-lily-600/35 to-gold-600/30 hover:from-gold-600/45 border border-gold-300/60 text-gold-200 text-[11px] sm:text-xs uppercase tracking-widest active:scale-95 transition-all">
+                        <span>🕯️ Toca para abrir la Posdata Secreta (P.D.)</span>
+                    </button>
+                    <div id="secretPsContent" class="hidden mt-4 pt-4 border-t border-gold-400/30">
+                        <p id="secretPsDisplay" class="font-script text-xl sm:text-3xl text-lily-200 leading-relaxed break-words"></p>
+                    </div>
+                </div>
+
+                <!-- FIRMA FINAL DENTRO DE LA CARTA -->
+                <div class="mt-6 sm:mt-8 pt-6 border-t border-gold-400/30 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left relative z-10">
+                    <div class="min-w-0">
+                        <p class="letter-sub-text text-[10px] sm:text-[11px] uppercase tracking-widest text-gold-300/90 mb-1">
+                            Con todo mi corazón y mi alma, siempre tuyo,
+                        </p>
+                        <p class="font-script text-3xl sm:text-5xl text-gold-300 drop-shadow break-words" data-bind="hisName">Tu Enamorado</p>
+                    </div>
+
+                    <!-- Botón para desbloquear el mini-juego después de leer la carta -->
+                    <button id="openFnafGameBtn" type="button" class="w-full sm:w-auto px-4 sm:px-5 py-3.5 rounded-2xl bg-gradient-to-r from-purple-900 via-rose-800 to-amber-700 border-2 border-gold-300 text-gold-100 font-arcane text-[11px] sm:text-xs uppercase tracking-wider shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <span class="text-lg shrink-0">🕹️</span>
+                        <span id="openFnafGameLabel" class="leading-snug">Jugar Aventura 2D Pixel Art</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- 3 BAÚLES SELLADOS DEBAJO DE LA CARTA (NINGUNO SE ABRE AÚN) -->
+            <div id="sealedChestsSection" class="mt-8 grimoire-card rounded-3xl p-5 sm:p-6 border border-gold-400/40 text-center">
+                <span class="text-[10px] uppercase tracking-[0.26em] text-gold-300/85 block mb-1">
+                    ✦ Misterios Guardados ✦
+                </span>
+                <h2 class="font-arcane text-lg sm:text-xl font-bold text-white mb-5">
+                    Baúles Sellados
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 items-end justify-items-center">
+                    <!-- Baúl 1 (Dorado) -->
+                    <button type="button" data-chest-id="1" class="chest-trunk chest-trunk-gold group focus:outline-none">
+                        <div class="chest-lid">
+                            <span class="chest-strap left"></span>
+                            <span class="chest-strap right"></span>
+                            <span class="chest-emojis">🧰💛✨</span>
+                        </div>
+                        <div class="chest-lock">🔒</div>
+                        <div class="chest-base">
+                            <span class="chest-strap left"></span>
+                            <span class="chest-strap right"></span>
+                            <span class="font-arcane text-xs font-bold text-gold-100 tracking-wider relative z-10">Baúl I</span>
+                        </div>
+                    </button>
+
+                    <!-- Baúl 2 (Carmesí / Rosa) -->
+                    <button type="button" data-chest-id="2" class="chest-trunk chest-trunk-crimson group focus:outline-none">
+                        <div class="chest-lid">
+                            <span class="chest-strap left"></span>
+                            <span class="chest-strap right"></span>
+                            <span class="chest-emojis">🎁🌹💎</span>
+                        </div>
+                        <div class="chest-lock">🔒</div>
+                        <div class="chest-base">
+                            <span class="chest-strap left"></span>
+                            <span class="chest-strap right"></span>
+                            <span class="font-arcane text-xs font-bold text-lily-100 tracking-wider relative z-10">Baúl II</span>
+                        </div>
+                    </button>
+
+                    <!-- Baúl 3 (Negro Terrorífico) -->
+                    <button id="blackHorrorChest" type="button" data-chest-id="3" class="chest-trunk chest-trunk-black chest-card-black group focus:outline-none">
+                        <div class="chest-lid">
+                            <span class="chest-strap left"></span>
+                            <span class="chest-strap right"></span>
+                            <span class="chest-emojis">🖤💀👁️</span>
+                        </div>
+                        <div class="chest-lock">🗝️</div>
+                        <div class="chest-base">
+                            <span class="chest-strap left"></span>
+                            <span class="chest-strap right"></span>
+                            <span class="font-arcane text-xs font-bold text-red-200 tracking-wider relative z-10">Baúl III</span>
+                        </div>
+                    </button>
+                </div>
+                <p id="chestStatusMsg" class="hidden mt-5 text-xs sm:text-sm font-mono text-amber-200 tracking-wider uppercase"></p>
+            </div>
+        </section>
+
+        <!-- PANTALLAZO TERRORÍFICO DEL COFRE NEGRO -->
+        <div id="horrorFlashOverlay" class="hidden fixed inset-0 z-[70] bg-black flex flex-col items-center justify-center p-5 text-center select-none cursor-pointer">
+            <div class="horror-vignette absolute inset-0 pointer-events-none"></div>
+            <div class="relative z-10 max-w-md w-full animate-horror-shake">
+                <div class="text-6xl sm:text-7xl mb-4 drop-shadow-[0_0_25px_rgba(220,38,38,0.85)]">💀👁️🩸</div>
+                <h2 class="font-mono text-3xl sm:text-5xl font-black text-red-600 tracking-[0.18em] uppercase drop-shadow-[0_0_20px_rgba(220,38,38,0.9)]">
+                    PRÓXIMAMENTE...
+                </h2>
+                <p class="mt-3 font-mono text-xs sm:text-sm text-red-300/90 tracking-widest uppercase">
+                    Algo te observa desde la oscuridad... aún no es momento.
+                </p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             2. VIDEOJUEGO 2D PIXEL ART DE 5 NIVELES
+             ========================================== -->
+        <section id="fnafGameSection" class="hidden pt-2">
+            <div class="grimoire-card rounded-3xl p-3.5 sm:p-6 border-2 border-amber-500/80 shadow-2xl">
+
+                <!-- BARRA SUPERIOR MINIMALISTA DEL JUEGO -->
+                <div class="flex items-center justify-between gap-3 mb-3 bg-black/95 px-4 py-3 rounded-2xl border-2 border-amber-500/60">
+                    <div>
+                        <h2 id="atariStageTitle" class="font-mono text-base sm:text-xl font-extrabold text-amber-300 tracking-wider">
+                            NIVEL 1 / 5
+                        </h2>
+                        <p id="atariMissionHintText" class="font-mono text-xs sm:text-sm text-stone-300 mt-0.5"></p>
+                    </div>
+                    <button id="btnPauseGame" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400 text-amber-200 font-mono text-xs font-bold active:scale-95 transition-all">
+                        ⏸ PAUSA
+                    </button>
+                </div>
+
+                <!-- PANTALLA CRT PIXEL ART CON CÁMARA 2D -->
+                <div id="fnafCrtScreen" class="crt-screen rounded-2xl w-full aspect-[4/3] sm:aspect-[16/10] max-h-[460px] relative bg-black">
+                    <canvas id="fnafPitCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- MENÚ DE PAUSA INTERACTIVO -->
+                    <div id="pauseGameModal" class="hidden absolute inset-0 z-40 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center border-4 border-amber-500/80">
+                        <div class="text-4xl mb-2">⏸️🕹️</div>
+                        <h3 class="font-mono text-xl sm:text-2xl font-bold text-amber-300 mb-2 tracking-widest uppercase">
+                            JUEGO EN PAUSA
+                        </h3>
+                        <p id="pauseStatsText" class="font-mono text-xs text-stone-300 max-w-sm mb-5 leading-relaxed">
+                            Juego en pausa.
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button id="btnResumeGame" type="button" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-mono font-extrabold text-xs uppercase tracking-widest shadow-lg">
+                                ▶ CONTINUAR JUEGO
+                            </button>
+                            <button id="btnRestartCurrentLevel" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500/30 hover:bg-amber-500/50 border border-amber-300 text-amber-100 font-mono font-bold text-xs uppercase tracking-wider">
+                                🔄 REINICIAR POSICIÓN
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MODAL OBLIGATORIO DE LA CAJA ESPECIAL DEL NIVEL 4 (CONTRASEÑA: Doom / DOOM / doom) -->
+                    <div id="gtaBoxModal" class="hidden absolute inset-0 z-40 bg-black/95 flex flex-col items-center justify-center p-4 text-center border-4 border-amber-400">
+                        <div id="gtaBoxFormContainer" class="w-full max-w-md flex flex-col items-center">
+                            <div class="text-3xl sm:text-4xl mb-2 animate-bounce">🎁🎬🍿</div>
+                            <h3 id="gtaBoxPromptTitle" class="font-mono text-sm sm:text-lg font-bold text-amber-300 mb-3 leading-snug px-2"></h3>
+                            <p class="font-mono text-xs text-stone-300 max-w-xs mb-3">
+                                Introduce el nombre de la película que esperamos juntos:
+                            </p>
+                            <form id="gtaBoxForm" class="w-full max-w-xs space-y-2.5">
+                                <input
+                                    type="text"
+                                    id="gtaBoxInput"
+                                    autocomplete="off"
+                                    placeholder="Escribe el título..."
+                                    class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border-2 border-amber-400 text-center font-mono text-amber-200 tracking-widest text-base focus:outline-none"
+                                />
+                                <p id="gtaBoxError" class="hidden text-[11px] font-mono text-rose-400">
+                                    ✕ Contraseña incorrecta. ¡Inténtalo nuevamente! (Pista: 4 letras: D O O M)
+                                </p>
+                                <div class="flex gap-2 justify-center pt-1">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold text-xs uppercase tracking-wider shadow-md">
+                                        🔓 ABRIR CAJA ESPECIAL
+                                    </button>
+                                    <button type="button" id="closeGtaBoxBtn" class="px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 font-mono text-xs">
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Revelación misteriosa animada cuando introduce Doom correctamente -->
+                        <div id="gtaBoxRevealContainer" class="hidden w-full max-w-md flex-col items-center justify-center text-center p-3">
+                            <div class="text-4xl sm:text-5xl mb-2 animate-pulse">🎬🍿📽️✨</div>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald-400 mb-1">
+                                ★ ¡CAJA ESPECIAL DESBLOQUEADA CON ÉXITO! ★
+                            </span>
+                            <h4 class="font-mono text-base sm:text-xl font-extrabold text-amber-300 mb-2">
+                                ¡LA PELÍCULA QUE ESPERAMOS JUNTOS: DOOM!
+                            </h4>
+                            <p id="gtaBoxRevealText" class="font-mono text-xs text-stone-200 leading-relaxed mb-4 bg-obsidian-900/90 p-3 rounded-xl border border-amber-400/50"></p>
+                            <button id="btnContinueAfterGta" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-400 text-black font-mono font-extrabold text-xs uppercase tracking-widest shadow-lg">
+                                ▶ CONTINUAR AL NIVEL 5
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PÁGINA ILUSTRADA DE CADA CAPÍTULO DEL CUENTO -->
+                    <div id="storyChapterModal" class="hidden absolute inset-0 z-40 bg-obsidian-950/95 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center">
+                        <div class="w-full max-w-md storybook-modal-card rounded-2xl p-5 sm:p-6 flex flex-col items-center">
+                            <span id="storyChapterBadge" class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 font-mono text-[10px] sm:text-xs font-bold text-amber-200 tracking-[0.2em] uppercase mb-2">
+                                📖 CAPÍTULO
+                            </span>
+                            <div id="storyChapterIllust" class="text-3xl sm:text-4xl mb-2">✨</div>
+                            <h3 id="storyChapterTitle" class="font-mono text-sm sm:text-lg font-extrabold text-amber-300 mb-2 tracking-wide uppercase leading-snug"></h3>
+                            <p id="storyChapterText" class="font-serif text-sm sm:text-base text-stone-100 leading-relaxed mb-5 px-1"></p>
+                            <button id="btnContinueStory" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-gold-300 to-rose-400 text-black font-mono font-extrabold text-xs sm:text-sm uppercase tracking-widest border-2 border-amber-100 shadow-lg active:scale-95 transition-transform">
+                                ▶ CONTINUAR CUENTO
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- OVERLAY DE PRÓLOGO / DERROTA / EPÍLOGO + VIDEO SORPRESA AL RESCATAR -->
+                    <div id="fnafOverlay" class="absolute inset-0 z-30 bg-obsidian-950/95 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center overflow-y-auto">
+                        <div class="w-full max-w-md storybook-modal-card rounded-2xl p-5 sm:p-6 flex flex-col items-center">
+                            <span id="fnafOverlayBadge" class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 font-mono text-[10px] font-bold text-amber-200 tracking-[0.2em] uppercase mb-2">
+                                📖 CUENTO INTERACTIVO
+                            </span>
+                            <div id="fnafOverlayIcon" class="text-3xl sm:text-4xl mb-2 font-mono">👧🎀✨</div>
+                            <h3 id="fnafOverlayTitle" class="font-mono text-sm sm:text-lg font-bold text-amber-300 mb-2 tracking-wide uppercase leading-snug">
+                                LA NIÑA EXPLORADORA 👧🎀
+                            </h3>
+                            <p id="fnafOverlayText" class="font-serif text-sm sm:text-base text-stone-100 max-w-sm mb-4 leading-relaxed"></p>
+
+                            <div class="flex flex-wrap items-center justify-center gap-3">
+                                <button id="btnOpenVideoSurprise" type="button" class="hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 via-gold-300 to-amber-400 text-black font-mono font-extrabold text-xs sm:text-sm uppercase tracking-widest border-2 border-gold-100 shadow-lg active:scale-95 transition-transform">
+                                    🎁 MIRAR SORPRESA
+                                </button>
+                                <button id="startFnafBtn" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 text-black font-mono font-extrabold text-xs sm:text-sm uppercase tracking-widest border-2 border-amber-200 shadow-lg active:scale-95 transition-transform">
+                                    📖 EMPEZAR EL CUENTO
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL SOLO VIDEO AL PRESIONAR "MIRAR SORPRESA" -->
+                <div id="surpriseVideoModal" class="hidden fixed inset-0 z-[75] bg-black flex items-center justify-center p-4">
+                    <button id="btnCloseSurpriseVideo" type="button" aria-label="Cerrar video" class="fixed top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-lg flex items-center justify-center">
+                        ✕
+                    </button>
+                    <video
+                        id="victorySurpriseVideo"
+                        src="imagen/2.mp4"
+                        data-bind-src="memoryVideoUrl"
+                        poster="imagen/2.jpeg"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        class="w-full max-w-[340px] sm:max-w-[380px] max-h-[84dvh] rounded-2xl border border-gold-400/50 shadow-2xl bg-black object-contain"
+                    ></video>
+                </div>
+
+                <!-- CONTROLES TÁCTILES Y DE TECLADO (MOVIMIENTO 2D, CORRER, SALTAR, ESCONDERSE E INTERACTUAR) -->
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 select-none bg-obsidian-950/95 p-3.5 rounded-2xl border border-amber-500/40">
+                    <!-- Cruceta D-PAD 2D -->
+                    <div class="grid grid-cols-3 gap-1.5 w-44 sm:w-48 mx-auto sm:mx-0">
+                        <div></div>
+                        <button id="btnMoveUp" type="button" class="py-2.5 rounded-xl bg-obsidian-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm active:bg-amber-500 active:text-black transition-all shadow">
+                            ▲
+                        </button>
+                        <div></div>
+
+                        <button id="btnMoveLeft" type="button" class="py-2.5 rounded-xl bg-obsidian-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm active:bg-amber-500 active:text-black transition-all shadow">
+                            ◀
+                        </button>
+                        <button id="btnMoveDown" type="button" class="py-2.5 rounded-xl bg-obsidian-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm active:bg-amber-500 active:text-black transition-all shadow">
+                            ▼
+                        </button>
+                        <button id="btnMoveRight" type="button" class="py-2.5 rounded-xl bg-obsidian-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm active:bg-amber-500 active:text-black transition-all shadow">
+                            ▶
+                        </button>
+                    </div>
+
+                    <!-- Botones de Acción: Esconderse, Saltar, Correr/Interactuar -->
+                    <div class="flex flex-col items-center sm:items-end gap-2 w-full sm:w-auto">
+                        <div class="flex flex-wrap justify-center sm:justify-end gap-2 w-full">
+                            <button id="btnHidePit" type="button" class="px-4 py-3 rounded-xl bg-purple-950 border-2 border-purple-400 text-purple-100 font-mono font-bold text-xs active:bg-purple-600 active:scale-95 transition-all shadow-lg">
+                                🕳️ ESCONDERSE (E / ESPACIO)
+                            </button>
+                            <button id="btnJumpAction" type="button" class="px-4 py-3 rounded-xl bg-amber-950 border-2 border-amber-400 text-amber-200 font-mono font-bold text-xs active:bg-amber-500 active:text-black active:scale-95 transition-all shadow-lg">
+                                🦘 SALTAR (Z)
+                            </button>
+                            <button id="btnSprintAction" type="button" class="px-4 py-3 rounded-xl bg-rose-950 border-2 border-rose-400 text-rose-200 font-mono font-bold text-xs active:bg-rose-500 active:text-white active:scale-95 transition-all shadow-lg">
+                                ⚡ CORRER (SHIFT)
+                            </button>
+                        </div>
+                        <span id="hideHintStatus" class="text-[10px] font-mono text-amber-300 text-center sm:text-right">
+                            WASD/Flechas • E/Espacio: Esconderse • Z: Saltar • Shift: Correr
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Atajo discreto abajo del juego -->
+                <form id="shortcutForm" class="mt-3 flex items-center justify-center gap-2">
+                    <input
+                        type="password"
+                        id="shortcutInput"
+                        autocomplete="off"
+                        placeholder="Clave de atajo..."
+                        class="w-44 sm:w-52 px-3 py-2 rounded-xl bg-obsidian-950/90 border border-amber-500/35 text-center font-mono text-amber-200 placeholder-stone-500 text-base focus:outline-none focus:border-amber-400"
+                    />
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-mono text-xs font-bold uppercase tracking-wider active:scale-95 transition-all">
+                        ⚡ Ir
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         PIE DE PÁGINA DISCRETO DE LA CARTA
+         ========================================== -->
+    <footer id="mainFooter" class="hidden relative z-20 text-center pb-12 pt-2 px-4 text-stone-400 text-sm">
+        <div class="flex justify-center gap-3 text-gold-400/70 text-xs mb-2">
+            <span>✦</span><span>☽</span><span>♀</span><span>☾</span><span>✦</span>
+        </div>
+        <p class="font-serif italic text-base text-stone-300">
+            Para <span data-bind="herName" class="text-gold-300 font-semibold">Mi Amor</span> • <span id="currentYear">2026</span>
+        </p>
+    </footer>
+
+    <!-- Scripts separados -->
+    <script src="js/letter.js" defer></script>
+    <script src="js/game-data.js" defer></script>
+    <script src="js/game.js" defer></script>
+    <script src="js/particles.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050712">
+    <title>Atlas de Constelaciones • Guía del Cielo Nocturno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/constellations.css">
+</head>
+<body class="font-sans text-slate-100 antialiased selection:bg-amber-400/30 selection:text-amber-100 relative">
+    <canvas id="starfieldCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <header class="cosmos-header relative z-10 max-w-5xl mx-auto pt-6 pb-4 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900/80 border border-amber-300/30 text-amber-200 text-[11px] uppercase tracking-[0.22em] mb-3">
+            <span>🔭</span>
+            <span>Observatorio Estelar</span>
+            <span>✦</span>
+        </div>
+        <h1 class="font-arcane text-2xl sm:text-5xl font-bold text-white tracking-wide leading-tight px-2">
+            Atlas de las Constelaciones
+        </h1>
+        <p class="font-serif italic text-slate-300 text-base sm:text-xl max-w-2xl mx-auto mt-2.5 px-2 leading-relaxed">
+            "La Unión Astronómica Internacional divide la bóveda celeste en 88 regiones oficiales, trazadas desde la antigüedad para orientar viajeros y leer las estaciones del año."
+        </p>
+
+        <!-- Filtros interactivos por hemisferio -->
+        <nav class="mt-6 flex flex-wrap items-center justify-center gap-2 px-1" aria-label="Filtrar constelaciones por hemisferio">
+            <button type="button" data-sky-filter="all" class="filter-pill active-pill px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase">
+                Todas
+            </button>
+            <button type="button" data-sky-filter="north" class="filter-pill px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase">
+                Hemisferio Norte
+            </button>
+            <button type="button" data-sky-filter="south" class="filter-pill px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase">
+                Hemisferio Sur
+            </button>
+            <button type="button" data-sky-filter="equatorial" class="filter-pill px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase">
+                Ecuador Celeste
+            </button>
+        </nav>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-14 pt-4 space-y-8">
+        <!-- Planisferio destacado -->
+        <section class="celestial-card rounded-3xl p-5 sm:p-8 overflow-hidden" data-hemisphere="all">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-5 constellation-img-wrap rounded-2xl overflow-hidden aspect-[4/5] max-w-xs mx-auto w-full">
+                    <img
+                        src="https://i.pinimg.com/originals/e8/55/a4/e855a424bc77c2d53bf3ca2ffa0e3ff5.jpg"
+                        alt="Carta celeste dorada de constelaciones visibles"
+                        data-fallback-label="Planisferio Celeste"
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+                <div class="md:col-span-7 space-y-3 text-left">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-amber-300/90 font-semibold block">
+                        ✦ Cartografía del Cielo Nocturno
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug">
+                        ¿Cómo se forman y orientan las constelaciones?
+                    </h2>
+                    <p class="font-serif text-slate-200/95 text-base sm:text-xl leading-relaxed">
+                        Aunque desde la Tierra parecen dibujar figuras cercanas en un mismo plano, sus estrellas se encuentran a cientos de años luz entre sí. Los navegantes usaban estas figuras —como la Cruz del Sur y Polaris— para hallar latitud y rumbo en mar abierto.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-700/60 p-3">
+                            <span class="text-[10px] uppercase tracking-widest text-amber-300 block">División Oficial</span>
+                            <span class="font-serif text-lg sm:text-xl font-semibold text-white">88 constelaciones</span>
+                        </div>
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-700/60 p-3">
+                            <span class="text-[10px] uppercase tracking-widest text-sky-300 block">Catálogo Clásico</span>
+                            <span class="font-serif text-lg sm:text-xl font-semibold text-white">48 de Ptolomeo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuadrícula de Constelaciones con imágenes verificadas de Pinterest -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Orión -->
+            <article class="celestial-card rounded-3xl p-5 flex flex-col justify-between" data-hemisphere="equatorial">
+                <div>
+                    <div class="constellation-img-wrap rounded-2xl overflow-hidden aspect-[4/5] mb-4 max-h-[340px] mx-auto w-full">
+                        <img
+                            src="https://i.pinimg.com/736x/d1/3c/b1/d13cb1eef377a5805461364a65918c66.jpg"
+                            alt="Ilustración de la constelación de Orión"
+                            data-fallback-label="Orión"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-serif text-2xl font-bold text-white">Orión, El Cazador</h3>
+                        <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 shrink-0">
+                            Ecuador Celeste
+                        </span>
+                    </div>
+                    <p class="font-serif text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Visible desde ambos hemisferios entre noviembre y marzo. Sus tres estrellas alineadas (Alnitak, Alnilam y Mintaka) forman el Cinturón de Orión, escoltado por la supergigante roja Betelgeuse y la brillante Rigel.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span>Estrella alfa: Betelgeuse / Rigel</span>
+                    <span>Objeto notable: Nebulosa M42</span>
+                </div>
+            </article>
+
+            <!-- Casiopea -->
+            <article class="celestial-card rounded-3xl p-5 flex flex-col justify-between" data-hemisphere="north">
+                <div>
+                    <div class="constellation-img-wrap rounded-2xl overflow-hidden aspect-[4/5] mb-4 max-h-[340px] mx-auto w-full">
+                        <img
+                            src="https://i.pinimg.com/originals/93/43/fe/9343fe0840261a547b0eaacd19a0ef81.jpg"
+                            alt="Ilustración de la constelación de Casiopea"
+                            data-fallback-label="Casiopea"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-serif text-2xl font-bold text-white">Casiopea</h3>
+                        <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-300/35 text-sky-200 shrink-0">
+                            Hemisferio Norte
+                        </span>
+                    </div>
+                    <p class="font-serif text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Reconocible de inmediato por sus cinco estrellas dispuestas en forma de "W" o "M" según la hora de la noche. Al encontrarse en plena Vía Láctea invernal, alberga abundantes cúmulos abiertos de estrellas jóvenes.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span>Estrella brillante: Schedar</span>
+                    <span>Referencia circumpolar norte</span>
+                </div>
+            </article>
+
+            <!-- Osa Mayor -->
+            <article class="celestial-card rounded-3xl p-5 flex flex-col justify-between" data-hemisphere="north">
+                <div>
+                    <div class="constellation-img-wrap rounded-2xl overflow-hidden aspect-[4/3] mb-4 max-h-[300px] mx-auto w-full">
+                        <img
+                            src="https://i.pinimg.com/originals/7f/c6/59/7fc659a892950a8de2edc4bddc394f20.jpg"
+                            alt="Mapa de estrellas de la Osa Mayor Ursa Major"
+                            data-fallback-label="Osa Mayor"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-serif text-2xl font-bold text-white">Osa Mayor (Ursa Major)</h3>
+                        <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-300/35 text-sky-200 shrink-0">
+                            Hemisferio Norte
+                        </span>
+                    </div>
+                    <p class="font-serif text-slate-300 text-base sm:text-lg leading-relaxed">
+                        La tercera constelación más extensa del cielo. Al prolongar cinco veces la línea imaginaria entre Dubhe y Merak, los astrónomos localizan fácilmente a Polaris, la Estrella Polar que marca el norte geográfico.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span>Estrella más brillante: Alioth</span>
+                    <span>Doble visual: Mizar y Alcor</span>
+                </div>
+            </article>
+
+            <!-- Hemisferio Sur (Crux & Carina) -->
+            <article class="celestial-card rounded-3xl p-5 flex flex-col justify-between" data-hemisphere="south">
+                <div>
+                    <div class="constellation-img-wrap rounded-2xl overflow-hidden aspect-[4/5] mb-4 max-h-[340px] mx-auto w-full">
+                        <img
+                            src="https://i.pinimg.com/originals/8e/56/fd/8e56fda9639a94c92087081310a31a1e.jpg"
+                            alt="Planisferio del hemisferio sur con Centauro y Cruz del Sur"
+                            data-fallback-label="Cruz del Sur y Centauro"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-serif text-2xl font-bold text-white">Cruz del Sur y Centauro</h3>
+                        <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-400/15 border border-indigo-300/35 text-indigo-200 shrink-0">
+                            Hemisferio Sur
+                        </span>
+                    </div>
+                    <p class="font-serif text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Aunque la Cruz del Sur (Crux) es la más pequeña de las 88 constelaciones, su brillo la convierte en brújula del cielo austral. Junto a Centauro y Carina (Canopo), recorre las regiones más luminosas de la Vía Láctea sur.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span>Estrella guía: Acrux y Hadar</span>
+                    <span>Rumbo al polo sur celeste</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="cosmos-footer relative z-10 max-w-5xl mx-auto px-4 pt-2 text-center text-slate-400 text-xs">
+        <div class="border-t border-slate-800/70 pt-5 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3">
+            <span>Observatorio Nocturno · Bóveda Celeste IAU</span>
+            <span class="inline-flex items-center gap-1 text-slate-500">
+                <span>Polaris · 89° 15′ N</span>
+                <a id="secretPolarisPortal" href="sorpresa.html" class="hidden-star-trigger" aria-label="Polaris">✦</a>
+            </span>
+        </div>
+    </footer>
+
+    <script src="js/constellations.js" defer></script>
+</body>
+</html>
